@@ -17,7 +17,7 @@ public class Initialise implements ModInitializer {
 
     public static final String MOD_ID = "bedrockbreakers";
 
-    public static final RegistryKey<ItemGroup> ITEM_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, new Identifier(MOD_ID, "bedrockbreakers"));
+    public static final RegistryKey<ItemGroup> ITEM_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, Identifier.of(MOD_ID, "bedrockbreakers"));
 
     @Override
     public void onInitialize() {

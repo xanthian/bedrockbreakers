@@ -24,6 +24,6 @@ public class ModItems {
     }
 
     private static void registerItem(String name, Item item) {
-        Registry.register(Registries.ITEM, new Identifier(Initialise.MOD_ID, name), item);
+        Registry.register(Registries.ITEM, Identifier.of(Initialise.MOD_ID, name), item);
     }
 }
