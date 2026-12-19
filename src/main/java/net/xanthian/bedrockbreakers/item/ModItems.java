@@ -1,6 +1,5 @@
 package net.xanthian.bedrockbreakers.item;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -12,8 +11,8 @@ import net.xanthian.bedrockbreakers.material.ToolMaterials;
 
 public class ModItems {
 
-    public static final Item OBSIDIAN_INFUSED_DIAMOND = new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON));
-    public static final Item BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND = new Item(new FabricItemSettings().rarity(Rarity.RARE));
+    public static final Item OBSIDIAN_INFUSED_DIAMOND = new Item(new Item.Settings().rarity(Rarity.UNCOMMON));
+    public static final Item BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND = new Item(new Item.Settings().rarity(Rarity.RARE));
     public static final Item OBSIDIAN_INFUSED_DIAMOND_BREAKER = new ModBreakerItem(ToolMaterials.OBSIDIAN_INFUSED_DIAMOND);
     public static final Item BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND_BREAKER = new ModBreakerItem(ToolMaterials.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND);
 

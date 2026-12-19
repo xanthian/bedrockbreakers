@@ -1,28 +1,31 @@
 package net.xanthian.bedrockbreakers.material;
 
+import net.minecraft.block.Block;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.registry.tag.TagKey;
 import net.xanthian.bedrockbreakers.item.ModItems;
 
 import java.util.function.Supplier;
 
 public enum ToolMaterials implements ToolMaterial {
 
-    OBSIDIAN_INFUSED_DIAMOND(0, 2000, 3F, 1F, 0, () ->
+    OBSIDIAN_INFUSED_DIAMOND(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 2000, 3F, 1F, 0, () ->
             Ingredient.ofItems(ModItems.OBSIDIAN_INFUSED_DIAMOND)),
-    BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND(0, 4000, 4F, 1F, 0, () ->
+    BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 4000, 4F, 1F, 0, () ->
             Ingredient.ofItems(ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND));
 
-    private final int miningLevel;
+    private final TagKey<Block> inverseTag;
     private final int itemDurability;
     private final float miningSpeed;
     private final float attackDamage;
     private final int enchantability;
     private final Supplier<Ingredient> repairIngredient;
 
-    ToolMaterials(int miningLevel, int itemDurability,
+    ToolMaterials(TagKey<Block> inverseTag, int itemDurability,
                   float miningSpeed, float attackDamage, int enchantability, Supplier<Ingredient> repairIngredient) {
-        this.miningLevel = miningLevel;
+        this.inverseTag = inverseTag;
         this.itemDurability = itemDurability;
         this.miningSpeed = miningSpeed;
         this.attackDamage = attackDamage;
@@ -45,8 +48,8 @@ public enum ToolMaterials implements ToolMaterial {
         return this.attackDamage;
     }
 
-    public int getMiningLevel() {
-        return this.miningLevel;
+    public TagKey<Block> getInverseTag() {
+        return this.inverseTag;
     }
 
     public int getEnchantability() {

@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v7
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
-      # Gradle/Loom need Java 25 to run; the mod itself is still compiled for Java 17
+      # Gradle/Loom need Java 25 to run; the mod itself is still compiled for Java 21
       - name: setup jdk 25
         uses: actions/setup-java@v6
         with:
