@@ -1,6 +1,7 @@
 package net.xanthian.bedrockbreakers.block;
 
 import net.minecraft.block.*;
+import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -10,14 +11,14 @@ import net.xanthian.bedrockbreakers.Initialise;
 
 public class ModBlocks {
 
-    public static final Block PURE_OBSIDIAN = new Block(AbstractBlock.Settings.copy(Blocks.OBSIDIAN));
-    public static final StairsBlock PURE_OBSIDIAN_STAIRS = new StairsBlock(ModBlocks.PURE_OBSIDIAN.getDefaultState(), AbstractBlock.Settings.copy(ModBlocks.PURE_OBSIDIAN).requiresTool());
-    public static final SlabBlock PURE_OBSIDIAN_SLAB = new SlabBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_OBSIDIAN).requiresTool());
-    public static final WallBlock PURE_OBSIDIAN_WALL = new WallBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_OBSIDIAN).requiresTool());
-    public static final Block PURE_BEDROCK = new Block(AbstractBlock.Settings.copy(Blocks.OBSIDIAN));
-    public static final StairsBlock PURE_BEDROCK_STAIRS = new StairsBlock(ModBlocks.PURE_BEDROCK.getDefaultState(), AbstractBlock.Settings.copy(ModBlocks.PURE_BEDROCK).requiresTool());
-    public static final SlabBlock PURE_BEDROCK_SLAB = new SlabBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_BEDROCK).requiresTool());
-    public static final WallBlock PURE_BEDROCK_WALL = new WallBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_BEDROCK).requiresTool());
+    public static final Block PURE_OBSIDIAN = new Block(AbstractBlock.Settings.copy(Blocks.OBSIDIAN).pistonBehavior(PistonBehavior.BLOCK));
+    public static final StairsBlock PURE_OBSIDIAN_STAIRS = new StairsBlock(ModBlocks.PURE_OBSIDIAN.getDefaultState(), AbstractBlock.Settings.copy(ModBlocks.PURE_OBSIDIAN).requiresTool().pistonBehavior(PistonBehavior.BLOCK));
+    public static final SlabBlock PURE_OBSIDIAN_SLAB = new SlabBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_OBSIDIAN).requiresTool().pistonBehavior(PistonBehavior.BLOCK));
+    public static final WallBlock PURE_OBSIDIAN_WALL = new WallBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_OBSIDIAN).requiresTool().pistonBehavior(PistonBehavior.BLOCK));
+    public static final Block PURE_BEDROCK = new Block(AbstractBlock.Settings.copy(Blocks.OBSIDIAN).pistonBehavior(PistonBehavior.BLOCK));
+    public static final StairsBlock PURE_BEDROCK_STAIRS = new StairsBlock(ModBlocks.PURE_BEDROCK.getDefaultState(), AbstractBlock.Settings.copy(ModBlocks.PURE_BEDROCK).requiresTool().pistonBehavior(PistonBehavior.BLOCK));
+    public static final SlabBlock PURE_BEDROCK_SLAB = new SlabBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_BEDROCK).requiresTool().pistonBehavior(PistonBehavior.BLOCK));
+    public static final WallBlock PURE_BEDROCK_WALL = new WallBlock(AbstractBlock.Settings.copy(ModBlocks.PURE_BEDROCK).requiresTool().pistonBehavior(PistonBehavior.BLOCK));
 
     public static void registerBlocks() {
         registerBlock("pure_obsidian", PURE_OBSIDIAN);
