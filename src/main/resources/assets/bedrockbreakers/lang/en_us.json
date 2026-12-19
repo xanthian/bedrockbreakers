@@ -5,7 +5,7 @@
   "item.bedrockbreakers.bedrock_plated_obsidian_infused_diamond_breaker": "Bedrock-Plated Breaker",
   "item.bedrockbreakers.bedrock_plated_obsidian_infused_diamond": "Bedrock-Plated, Obsidian-Infused-Diamond",
   "item.bedrockbreakers.obsidian_infused_diamond": "Obsidian-Infused Diamond",
-  "tooltip.obsidianinfuseddiamond.breaker" : "Efficiency severely reduced on blocks other than Bedrock",
+  "tooltip.obsidianinfuseddiamond.breaker" : "Can only be used on Bedrock",
   "block.bedrockbreakers.pure_bedrock": "Purified Bedrock",
   "block.bedrockbreakers.pure_bedrock_stairs": "Purified Bedrock Stairs",
   "block.bedrockbreakers.pure_bedrock_slab": "Purified Bedrock Slab",
