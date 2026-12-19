@@ -9,13 +9,11 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.BlockView;
 import net.xanthian.bedrockbreakers.item.ModItems;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(AbstractBlock.class)
 public class AbstractBlockMixin {
@@ -29,18 +27,17 @@ public class AbstractBlockMixin {
     @Unique
     final float effectiveHardness2 = 200.0F;
 
-    @Inject(at = @At(value = "JUMP", opcode = Opcodes.IFNE, shift = At.Shift.AFTER), method = "Lnet/minecraft/block/AbstractBlock;calcBlockBreakingDelta(" + "Lnet/minecraft/block/BlockState;" + "Lnet/minecraft/entity/player/PlayerEntity;" + "Lnet/minecraft/world/BlockView;" + "Lnet/minecraft/util/math/BlockPos;)F", cancellable = true, locals = LocalCapture.CAPTURE_FAILSOFT)
-    public void allowBedrockBreaking(BlockState state, PlayerEntity player, BlockView world, BlockPos pos, CallbackInfoReturnable<Float> cir, float hardness) {
+    @Inject(method = "calcBlockBreakingDelta", at = @At("HEAD"), cancellable = true)
+    private void allowBedrockBreaking(BlockState state, PlayerEntity player, BlockView world, BlockPos pos, CallbackInfoReturnable<Float> cir) {
         ItemStack stackInHand = player.getStackInHand(Hand.MAIN_HAND);
+        boolean plated = stackInHand.getItem() == ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND_BREAKER;
 
-        if (state.getBlock() == Blocks.BEDROCK) {
-            if (stackInHand.getItem() == ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND_BREAKER) {
-                cir.setReturnValue(player.getBlockBreakingSpeed(state) / effectiveHardness);
-            } else if (stackInHand.getItem() == ModItems.OBSIDIAN_INFUSED_DIAMOND_BREAKER) {
-                cir.setReturnValue(player.getBlockBreakingSpeed(state) / effectiveHardness2);
+        if (plated || stackInHand.getItem() == ModItems.OBSIDIAN_INFUSED_DIAMOND_BREAKER) {
+            if (state.getBlock() == Blocks.BEDROCK) {
+                cir.setReturnValue(player.getBlockBreakingSpeed(state) / (plated ? effectiveHardness : effectiveHardness2));
+            } else {
+                cir.setReturnValue(0.0F);
             }
-        } else if (stackInHand.getItem() == ModItems.OBSIDIAN_INFUSED_DIAMOND_BREAKER || stackInHand.getItem() == ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND_BREAKER) {
-            cir.setReturnValue(player.getBlockBreakingSpeed(state) / 50000F);
         }
     }
 }
