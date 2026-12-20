@@ -1,15 +1,15 @@
 package net.xanthian.bedrockbreakers;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.xanthian.bedrockbreakers.block.ModBlocks;
 import net.xanthian.bedrockbreakers.item.ModItems;
 
@@ -17,27 +17,27 @@ public class Initialise implements ModInitializer {
 
     public static final String MOD_ID = "bedrockbreakers";
 
-    public static final RegistryKey<ItemGroup> ITEM_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, Identifier.of(MOD_ID, "bedrockbreakers"));
+    public static final ResourceKey<CreativeModeTab> CREATIVE_TAB = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "bedrockbreakers"));
 
     @Override
     public void onInitialize() {
 
-        Registry.register(Registries.ITEM_GROUP, ITEM_GROUP, FabricItemGroup.builder()
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CREATIVE_TAB, FabricCreativeModeTab.builder()
                 .icon(() -> new ItemStack(ModItems.OBSIDIAN_INFUSED_DIAMOND))
-                .displayName(Text.translatable("bedrockbreakers.group.bedrockbreakers"))
-                .entries((context, entries) -> {
-                    entries.add(ModBlocks.PURE_OBSIDIAN);
-                    entries.add(ModItems.OBSIDIAN_INFUSED_DIAMOND);
-                    entries.add(ModItems.OBSIDIAN_INFUSED_DIAMOND_BREAKER);
-                    entries.add(ModBlocks.PURE_OBSIDIAN_SLAB);
-                    entries.add(ModBlocks.PURE_OBSIDIAN_STAIRS);
-                    entries.add(ModBlocks.PURE_OBSIDIAN_WALL);
-                    entries.add(ModBlocks.PURE_BEDROCK);
-                    entries.add(ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND);
-                    entries.add(ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND_BREAKER);
-                    entries.add(ModBlocks.PURE_BEDROCK_SLAB);
-                    entries.add(ModBlocks.PURE_BEDROCK_STAIRS);
-                    entries.add(ModBlocks.PURE_BEDROCK_WALL);
+                .title(Component.translatable("bedrockbreakers.group.bedrockbreakers"))
+                .displayItems((parameters, output) -> {
+                    output.accept(ModBlocks.PURE_OBSIDIAN);
+                    output.accept(ModItems.OBSIDIAN_INFUSED_DIAMOND);
+                    output.accept(ModItems.OBSIDIAN_INFUSED_DIAMOND_BREAKER);
+                    output.accept(ModBlocks.PURE_OBSIDIAN_SLAB);
+                    output.accept(ModBlocks.PURE_OBSIDIAN_STAIRS);
+                    output.accept(ModBlocks.PURE_OBSIDIAN_WALL);
+                    output.accept(ModBlocks.PURE_BEDROCK);
+                    output.accept(ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND);
+                    output.accept(ModItems.BEDROCK_PLATED_OBSIDIAN_INFUSED_DIAMOND_BREAKER);
+                    output.accept(ModBlocks.PURE_BEDROCK_SLAB);
+                    output.accept(ModBlocks.PURE_BEDROCK_STAIRS);
+                    output.accept(ModBlocks.PURE_BEDROCK_WALL);
                 })
                 .build());
 
