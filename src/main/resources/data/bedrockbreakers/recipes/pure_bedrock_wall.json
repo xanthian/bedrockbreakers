@@ -10,6 +10,7 @@
     "BBB"
   ],
   "result": {
-    "item": "bedrockbreakers:pure_bedrock_wall"
+    "item": "bedrockbreakers:pure_bedrock_wall",
+    "count": 6
   }
 }
