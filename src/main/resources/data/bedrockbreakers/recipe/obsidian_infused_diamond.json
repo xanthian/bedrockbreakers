@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "item": "bedrockbreakers:pure_obsidian"
-    },
-    "D": {
-      "item": "minecraft:diamond"
-    }
+    "X": "bedrockbreakers:pure_obsidian",
+    "D": "minecraft:diamond"
   },
   "pattern": [
     "XXX",

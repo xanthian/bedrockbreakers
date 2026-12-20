@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "B": {
-      "item": "bedrockbreakers:pure_bedrock"
-    }
+    "B": "bedrockbreakers:pure_bedrock"
   },
   "pattern": [
     "BBB"
