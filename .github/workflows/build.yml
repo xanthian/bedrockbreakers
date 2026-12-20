@@ -33,5 +33,5 @@ jobs:
         if: ${{ runner.os == 'Linux' }} # Only upload artifacts from one OS
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
+          name: bedrockbreakers-fabric-1.9.1-MC-1.21.2-1.21.4
           path: build/libs/
