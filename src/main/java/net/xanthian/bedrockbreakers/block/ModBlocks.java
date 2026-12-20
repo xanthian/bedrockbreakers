@@ -37,7 +37,7 @@ public class ModBlocks {
         Identifier identifier = Identifier.fromNamespaceAndPath(Initialise.MOD_ID, name);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, identifier);
         Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(
-                BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK).setId(blockKey)));
+                BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).setId(blockKey)));
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, identifier);
         Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));

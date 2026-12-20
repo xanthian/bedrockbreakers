@@ -2,35 +2,27 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "add": false,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "bedrockbreakers:pure_obsidian_slab",
-                  "properties": {
-                    "type": "double"
-                  }
-                }
-              ],
-              "count": 2.0
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:set_count",
+            "condition": {
+              "type": "minecraft:match_block",
+              "blocks": "bedrockbreakers:pure_obsidian_slab",
+              "state": {
+                "type": "double"
+              }
+            },
+            "count": 2
+          },
           "name": "bedrockbreakers:pure_obsidian_slab"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ]
 }
